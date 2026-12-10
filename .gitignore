@@ -1,8 +1,15 @@
+# Release assets live on GitHub Releases, not in git
 *.bin
 *.apk
 *.aab
 *.zip
+
 .DS_Store
-
+Thumbs.db
+*.log
+.cursor/
+.idea/
+.vscode/
 AGENTS.md
-
+__pycache__/
+*.py[cod]
