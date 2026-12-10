@@ -8,8 +8,8 @@
 
 | Файл | Назначение |
 |------|------------|
-| `elline-remote-<ver>.apk` | Android-приложение |
-| `elline-<ver>-release-ota.bin` | OTA-прошивка ESP32-C3 |
+| `ElLine-remote-<ver>.apk` | Android-приложение (одна продуктовая линия) |
+| `ElLine-<ver>-release-ota.bin` | OTA-прошивка ESP32-C3 |
 
 Полный USB-образ и отладочные сборки в публичные релизы не входят.
 
