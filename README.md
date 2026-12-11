@@ -1,6 +1,6 @@
 # El Line — dist
 
-Публичные сборки продукта **El Line** (прошивка ESP32-C3 и Android-пульт).
+Публичные сборки продукта **El Line** (прошивка ESP32-C3 и Android-приложение).
 
 Скачать: [Releases](https://github.com/El-Vasao/ElLine-Dist/releases).  
 История изменений: [CHANGELOG.md](CHANGELOG.md).
