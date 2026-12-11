@@ -1,0 +1,63 @@
+# Optional paired release: attach existing fw + app assets into one Dist release.
+# Does not build firmware/APK — only packages already uploaded assets or workflow inputs.
+name: Bundle release
+
+on:
+  workflow_dispatch:
+    inputs:
+      fw_version:
+        description: "Firmware VERSION (e.g. 1.1.38)"
+        required: true
+        type: string
+      app_version:
+        description: "App VERSION (e.g. 1.0.20)"
+        required: true
+        type: string
+      notes:
+        description: "Extra release notes (compatibility)"
+        required: false
+        type: string
+        default: "MQTT proto 2."
+
+permissions:
+  contents: write
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download fw and app release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FW: ${{ inputs.fw_version }}
+          APP: ${{ inputs.app_version }}
+        run: |
+          set -euo pipefail
+          mkdir -p assets
+          gh release download "fw-${FW}" -R "${{ github.repository }}" -D assets || true
+          gh release download "app-${APP}" -R "${{ github.repository }}" -D assets || true
+          ls -la assets
+          test -f "assets/ElLine-${FW}.bin" || test -f "assets/ElLine-${FW}-ota.bin" || {
+            echo "Missing firmware assets for fw-${FW}. Publish fw release first."
+            exit 1
+          }
+          test -f "assets/ElLine-remote-${APP}.apk" || {
+            echo "Missing APK for app-${APP}. Publish app release first."
+            exit 1
+          }
+
+      - name: Create bundle release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FW: ${{ inputs.fw_version }}
+          APP: ${{ inputs.app_version }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          set -euo pipefail
+          TAG="bundle-${FW}+${APP}"
+          BODY=$(printf '%s\n\n- Firmware: `%s` (`fw-%s`)\n- App: `%s` (`app-%s`)\n- SoftAP: `ElLine-Setup` / `ThisIsMyCarrot`\n' \
+            "$NOTES" "$FW" "$FW" "$APP" "$APP")
+          gh release create "$TAG" assets/* \
+            -R "${{ github.repository }}" \
+            --title "El Line ${FW} + remote ${APP}" \
+            --notes "$BODY"
