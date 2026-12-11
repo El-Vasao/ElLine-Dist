@@ -2,10 +2,6 @@
 
 Публичные сборки продукта **El Line** (прошивка ESP32-C3 и Android-пульт).
 
-Исходники: [ElLine-EspUnit](https://github.com/El-Vasao/ElLine-EspUnit), [ElLine-Android](https://github.com/El-Vasao/ElLine-Android).  
-Стенд: [ElLine-CarEmu](https://github.com/El-Vasao/ElLine-CarEmu).  
-В этом репозитории в git **нет** бинарников — только [Releases](https://github.com/El-Vasao/ElLine-Dist/releases).
-
 ## Что скачивать
 
 | Файл | Назначение |
